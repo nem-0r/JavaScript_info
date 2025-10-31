@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript - The Language of the Web</title>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.1/font/bootstrap-icons.min.css" rel="stylesheet">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+        
+        html {
+            scroll-behavior: smooth; 
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            background-color: #ffffff;
+        }
+        
+        :root {
+            --js-yellow: #f7df1e; 
+            --dark-bg: #323330;
+            --light-gray: #f8f9fa;
+        }
+        
+        .navbar {
+            background-color: var(--dark-bg) !important;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(219, 3, 3, 0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--js-yellow) !important;
+        }
+        
+        .nav-link {
+            color: #fff !important;
+            margin: 0 0.5rem;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--js-yellow) !important;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #4a4a4a 100%);
+            color: white;
+            padding: 120px 0 80px;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hero-section p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1.2s ease;
+        }
+        
+        .hero-logo {
+            width: 150px;
+            height: 150px;
+            margin: 2rem auto;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .btn-custom {
+            background-color: var(--js-yellow);
+            color: var(--dark-bg);
+            padding: 12px 35px;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-custom:hover {
+            background-color: #e5cd1a;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(247, 223, 30, 0.3);
+            color: var(--dark-bg);
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--js-yellow);
+            margin: 1rem auto 0;
+        }
+        
+        .topics-section {
+            background-color: var(--light-gray);
+        }
+        
+        .topic-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+        
+        .topic-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+        
+        .topic-card .card-header {
+            background-color: var(--js-yellow);
+            color: var(--dark-bg);
+            font-weight: 600;
+            font-size: 1.2rem;
+            border-radius: 15px 15px 0 0 !important;
+        }
+        
+        .topic-card pre {
+            background-color: var(--dark-bg);
+            color: #f8f8f2;
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            overflow-x: auto;
+        }
+        
+        .topic-card code {
+            color: #f8f8f2;
+        }
+        
+        .stats-section {
+            background-color: #fff;
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 15px;
+            background: linear-gradient(135deg, var(--js-yellow) 0%, #ffd700 100%);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: scale(1.01);
+        }
+        
+        .stat-card i {
+            font-size: 3rem;
+            color: var(--dark-bg);
+            margin-bottom: 1rem;
+        }
+        
+        .stat-card h3 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark-bg);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-card p {
+            color: var(--dark-bg);
+            font-weight: 500;
+            margin: 0;
+        }
+        
+        .conclusion-section {
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #4a4a4a 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .conclusion-section p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+        
+        footer {
+            background-color: #1a1a1a;
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 1rem;
+            transition: color 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            color: var(--js-yellow);
+        }
+        
+        #backToTop {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--js-yellow);
+            color: var(--dark-bg);
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        #backToTop:hover {
+            background-color: #e5cd1a;
+            transform: translateY(-5px);
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-section p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .hero-logo {
+                width: 100px;
+                height: 100px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-section {
+                padding: 100px 0 60px;
+            }
+            
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <i class="bi bi-code-slash"></i> JavaScript
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#topics">Topics</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#stats">Stats</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#conclusion">Conclusion</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+   
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="hero-logo" style="background-color: var(--js-yellow); display: flex; align-items: center; justify-content: center; border-radius: 15px;">
+                        <span style="font-size: 4rem; font-weight: 700; color: var(--dark-bg);">JS</span>
+                    </div>
+                    <h1>What is JavaScript?</h1>
+                    <p>The most popular programming language that brings websites to life. JavaScript powers interactive web pages, mobile apps, games, and even server-side applications.</p>
+                    <a href="#topics" class="btn-custom">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+    <section id="topics" class="topics-section">
+        <div class="container">
+            <h2 class="section-title">Core JavaScript Topics</h2>
+            <div class="row g-4">
+                
+                <div class="col-lg-6 col-md-6">
+                    <div class="card topic-card">
+                        <div class="card-header">
+                            <i class="bi bi-box"></i> Variables & Data Types
+                        </div>
+                        <div class="card-body">
+                            <p>Variables store data values. JavaScript has different data types like strings, numbers, and booleans.</p>
+                            <pre><code>// Declaring variables
+let name = "Miras";
+const age = 25;
+var isStudent = true;
+
+console.log(name); // Output: Miras</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 col-md-6">
+                    <div class="card topic-card">
+                        <div class="card-header">
+                            <i class="bi bi-gear"></i> Functions
+                        </div>
+                        <div class="card-body">
+                            <p>Functions are reusable blocks of code that perform specific tasks. They help organize and simplify your code.</p>
+                            <pre><code>// Function to greet a user
+function greet(name) {
+    return "Hello, " + name + "!";
+}
+
+console.log(greet("Miras")); // Hello, Miras!</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 col-md-6">
+                    <div class="card topic-card">
+                        <div class="card-header">
+                            <i class="bi bi-tree"></i> DOM Manipulation
+                        </div>
+                        <div class="card-body">
+                            <p>The DOM (Document Object Model) allows JavaScript to interact with HTML elements and change content dynamically.</p>
+                            <pre><code>// Changing text content
+let heading = document.querySelector("h1");
+heading.textContent = "New Title!";
+
+// Changing styles
+heading.style.color = "blue";</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 col-md-6">
+                    <div class="card topic-card">
+                        <div class="card-header">
+                            <i class="bi bi-lightning"></i> Events
+                        </div>
+                        <div class="card-body">
+                            <p>Events let your code respond to user actions like clicks, key presses, and mouse movements.</p>
+                            <pre><code>// Add click event listener
+let button = document.querySelector("button");
+
+button.addEventListener("click", function() {
+    alert("Button clicked!");
+});</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    
+    <section id="stats" class="stats-section">
+        <div class="container">
+            <h2 class="section-title">JavaScript Popularity</h2>
+            <div class="row g-4">
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="stat-card">
+                        <i class="bi bi-globe"></i>
+                        <h3>98%</h3>
+                        <p>of websites use JavaScript in developing</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="stat-card">
+                        <i class="bi bi-trophy"></i>
+                        <h3>#1</h3>
+                        <p>Most popular language on Stack Overflow</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="stat-card">
+                        <i class="bi bi-rocket"></i>
+                        <h3>Essential</h3>
+                        <p>For web, mobile & game development</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="conclusion" class="conclusion-section">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Start Your JavaScript Journey</h2>
+            <p>JavaScript powers the modern web and opens endless opportunities. Whether you want to build interactive websites, mobile apps, or games, JavaScript is the key skill that will take you there.</p>
+            <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" class="btn-custom">Start Learning Now</a>
+        </div>
+    </section>
+
+   
+    <footer>
+        <div class="container">
+            <div class="social-icons mb-3">
+                <a href="https://github.com/nem-0r" target="_blank"><i class="bi bi-github"></i></a>
+                <a href="https://www.linkedin.com/in/miras-sarkytbek-346828358" target="_blank"><i class="bi bi-linkedin"></i></a>
+            </div>
+            <p class="mb-0">Created by Miras © 2025</p>
+        </div>
+    </footer>
+
+    
+    <button id="backToTop" title="Back to top">
+        <i class="bi bi-arrow-up"></i>
+    </button>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const backToTopButton = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backToTopButton.style.display = 'block';
+            } else {
+                backToTopButton.style.display = 'none';
+            }
+        });
+
+        backToTopButton.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth' 
+            });
+        });
+
+        const navLinks = document.querySelectorAll('.nav-link');
+        const navbarCollapse = document.querySelector('.navbar-collapse');
+        
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                if (navbarCollapse.classList.contains('show')) {
+                    bootstrap.Collapse.getInstance(navbarCollapse).hide();
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
